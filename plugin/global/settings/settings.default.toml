@@ -262,6 +262,40 @@ BUILTIN = [
 ]
 
 
+[terminal]
+# =========== [ Basic ] ===========
+# Disabled by default because this plugin depends on platform-specific native PTY artifacts.
+ENABLE = false
+NAME = ""
+HOTKEY = "ctrl+`"
+
+# =========== [ Panel ] ===========
+# Panel position. v1 supports "bottom" only.
+POSITION = "bottom"
+
+# Initial panel height.
+DEFAULT_HEIGHT = "260px"
+
+# Shell start directory strategy: currentFileDir, mountFolder, or home.
+START_DIRECTORY = "currentFileDir"
+
+# Maximum number of terminal sessions allowed at once.
+MAX_SESSIONS = 4
+
+# Kill the active shell when the terminal panel is hidden.
+KILL_ON_HIDE = false
+
+[terminal.SHELL]
+# Windows shell. Empty values in later phases mean platform defaults.
+windows = "powershell.exe"
+
+# macOS shell. Empty means use $SHELL, then bash, then sh.
+macos = ""
+
+# Linux shell. Empty means use $SHELL, then bash, then sh.
+linux = ""
+
+
 [command_palette]
 # =========== [ Basic ] ===========
 ENABLE = true

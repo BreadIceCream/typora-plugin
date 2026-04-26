@@ -8,9 +8,13 @@ const required = "required"
 const array = "array"
 const notZero = { name: "notEqual", args: [0] }
 const hotkey = { name: "pattern", args: [/^((ctrl|shift|alt)\+)*\w+$/i] }
+const optionalHotkey = { name: "pattern", args: [/^$|^((ctrl|shift|alt)\+)*[\w`]+$/i] }
 const fileExt = { name: "pattern", args: [/^([a-zA-Z0-9]+)?$/] }
 const codingLang = { name: "pattern", args: [/^[a-zA-Z0-9#+.\-]+$/] }
 const hexColor = { name: "pattern", args: [/^#([a-f0-9]{8}|[a-f0-9]{6}|[a-f0-9]{4}|[a-f0-9]{3})$/i] }
+const cssSize = { name: "pattern", args: [/^\d+(\.\d+)?(px|em|rem|vh|%)$/] }
+const terminalPosition = { name: "pattern", args: [/^bottom$/] }
+const terminalStartDirectory = { name: "pattern", args: [/^(currentFileDir|mountFolder|home)$/] }
 
 const minItems = (min) => ({ name: "minItems", args: [min] })
 const maxItems = (max) => ({ name: "minItems", args: [max] })
@@ -43,6 +47,14 @@ module.exports = {
         TIMEOUT: notZero,
         MAX_ENTITIES: notZero,
         MAX_DEPTH: notZero,
+    },
+    terminal: {
+        HOTKEY: optionalHotkey,
+        POSITION: terminalPosition,
+        DEFAULT_HEIGHT: [required, cssSize],
+        START_DIRECTORY: terminalStartDirectory,
+        MAX_SESSIONS: notZero,
+        "SHELL.windows": required,
     },
     md_padding: {
         IGNORE_WORDS: each(required),

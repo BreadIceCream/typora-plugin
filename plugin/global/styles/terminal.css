@@ -1,0 +1,222 @@
+#plugin-terminal.plugin-terminal {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 120px;
+    max-height: 75vh;
+    background: var(--plugin-terminal-bg, var(--bg-color));
+    color: var(--plugin-terminal-fg, var(--text-color));
+    border-top: 1px solid var(--plugin-terminal-border, var(--window-border));
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.14);
+}
+
+#plugin-terminal.plugin-common-hidden {
+    display: none;
+}
+
+.plugin-terminal-resize-handle {
+    height: 6px;
+    cursor: ns-resize;
+    background: transparent;
+    flex: 0 0 auto;
+}
+
+.plugin-terminal-resize-handle:hover {
+    background: rgba(128, 128, 128, 0.16);
+}
+
+.plugin-terminal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 18px 0 10px;
+    border-bottom: 1px solid var(--plugin-terminal-border, var(--window-border));
+    flex: 0 0 auto;
+}
+
+.plugin-terminal-tabs,
+.plugin-terminal-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.plugin-terminal-tabs {
+    flex: 1 1 auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.plugin-terminal-actions {
+    flex: 0 0 auto;
+}
+
+.plugin-terminal-tab,
+.plugin-terminal-button {
+    height: 24px;
+    padding: 0 8px;
+    color: var(--plugin-terminal-fg, var(--text-color));
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 22px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.plugin-terminal-tab {
+    flex: 0 1 auto;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.plugin-terminal-tab-editing {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+    overflow: visible;
+}
+
+.plugin-terminal-tab-input {
+    box-sizing: border-box;
+    width: 120px;
+    max-width: 150px;
+    height: 20px;
+    padding: 0 4px;
+    color: var(--plugin-terminal-fg, var(--text-color));
+    background: var(--plugin-terminal-bg, var(--bg-color));
+    border: 1px solid var(--plugin-terminal-border, var(--window-border));
+    border-radius: 3px;
+    font: inherit;
+    line-height: 18px;
+    outline: none;
+}
+
+.plugin-terminal-tab-placeholder {
+    color: var(--plugin-terminal-muted-fg, var(--meta-content-color));
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.plugin-terminal-tab.active,
+.plugin-terminal-button:hover {
+    border-color: var(--plugin-terminal-border, var(--window-border));
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.plugin-terminal-button[data-terminal-action="close"] {
+    margin-right: 10px;
+}
+
+.plugin-terminal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color)));
+}
+
+.plugin-terminal-container {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 64px;
+    padding: 6px 8px 6px 10px;
+    outline: none;
+    background: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color)));
+}
+
+.plugin-terminal-xterm {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    background: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color)));
+}
+
+.plugin-terminal-xterm .xterm {
+    height: 100%;
+    background: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color))) !important;
+}
+
+.plugin-terminal-xterm .xterm-viewport,
+.plugin-terminal-xterm .xterm-screen {
+    background-color: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color))) !important;
+}
+
+.plugin-terminal-diagnostic {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    padding: 12px;
+    color: var(--plugin-terminal-xterm-fg, var(--plugin-terminal-fg, var(--text-color)));
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: var(--plugin-terminal-xterm-bg, var(--plugin-terminal-bg, var(--bg-color)));
+}
+
+.plugin-terminal-diagnostic-title {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.plugin-terminal-diagnostic code {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+}
+
+.plugin-terminal-status {
+    min-height: 22px;
+    padding: 3px 10px;
+    border-top: 1px solid var(--plugin-terminal-border, var(--window-border));
+    color: var(--plugin-terminal-muted-fg, var(--meta-content-color));
+    font-size: 12px;
+    line-height: 16px;
+    flex: 0 0 auto;
+}
+
+.plugin-terminal-tab-menu {
+    position: fixed;
+    z-index: 40;
+    min-width: 112px;
+    padding: 4px;
+    background: var(--plugin-terminal-bg, var(--bg-color));
+    border: 1px solid var(--plugin-terminal-border, var(--window-border));
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.plugin-terminal-tab-menu.plugin-common-hidden {
+    display: none;
+}
+
+.plugin-terminal-tab-menu button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 26px;
+    padding: 0 10px;
+    color: var(--plugin-terminal-fg, var(--text-color));
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.plugin-terminal-tab-menu button:hover {
+    background: rgba(128, 128, 128, 0.14);
+}

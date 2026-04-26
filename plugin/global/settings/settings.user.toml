@@ -1,0 +1,23 @@
+[terminal]
+ENABLE = true
+HOTKEY = "Ctrl+Shift+T"
+START_DIRECTORY = "mountFolder"
+MAX_SESSIONS = 10
+
+[commander]
+HOTKEY = "Ctrl+T"
+
+[auto_number]
+ENABLE = false
+ENABLE_OUTLINE = false
+ENABLE_CONTENT = false
+
+[sidebar_enhance]
+DISPLAY_NON_MARKDOWN_FILES = true
+FOLLOW_SYMBOLIC_LINKS = true
+
+[window_tab]
+CONTEXT_MENU = [ "closeOtherTabs", "closeLeftTabs", "closeRightTabs", "copyPath", "showInFinder", "openInNewWindow", "sortTabs" ]
+
+[right_outline]
+DEFAULT_WIDTH_PERCENT = 30

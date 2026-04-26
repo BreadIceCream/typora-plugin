@@ -677,6 +677,25 @@ const schema_commander = [
     BOXES.settingHandler,
 ]
 
+const schema_terminal = [
+    BOXES.pluginFull,
+    TitledBox(
+        "panel",
+        Select("POSITION", ["bottom"]),
+        Text("DEFAULT_HEIGHT", { placeholder: "260px" }),
+        Select("START_DIRECTORY", ["currentFileDir", "mountFolder", "home"]),
+        Integer("MAX_SESSIONS", { min: 1, max: 16 }),
+        Switch("KILL_ON_HIDE"),
+    ),
+    TitledBox(
+        "shell",
+        Text("SHELL.windows", { placeholder: "powershell.exe" }),
+        Text("SHELL.macos", { placeholder: "$SHELL" }),
+        Text("SHELL.linux", { placeholder: "$SHELL" }),
+    ),
+    BOXES.settingHandler,
+]
+
 const schema_md_padding = [
     BOXES.pluginFull,
     ArrayBox("IGNORE_WORDS"),
@@ -2081,6 +2100,7 @@ const schemas = {
     window_tab: schema_window_tab,
     search_multi: schema_search_multi,
     commander: schema_commander,
+    terminal: schema_terminal,
     md_padding: schema_md_padding,
     read_only: schema_read_only,
     blur: schema_blur,
